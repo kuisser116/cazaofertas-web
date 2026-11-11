@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#241619" />
+<meta name="description" content="Compara precios entre tiendas y recibe avisos cuando bajen." />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Cazaofertas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+<div class="barra-progreso" id="barra-progreso"></div>
+
+<header class="topbar">
+  <div class="buscador">
+    <span class="buscador-icono" data-icono="search"></span>
+    <input id="input-busqueda" type="search" placeholder="Buscar" aria-label="Buscar producto" autocomplete="off" />
+    <button class="limpiar" id="btn-limpiar" aria-label="Limpiar" hidden data-icono="x"></button>
+  </div>
+  <button class="avatar" id="btn-avatar" aria-label="Perfil" data-icono="user"></button>
+</header>
+
+<nav class="chips" id="chips" aria-label="Categorías"></nav>
+
+
+<div class="filtros" id="filtros">
+  <button class="filtro-btn" id="btn-filtros">
+    <span data-icono="sliders"></span>Filtros<em class="filtro-num" id="filtro-num" hidden>0</em>
+  </button>
+  <span class="filtros-sep"></span>
+  <button class="filtro-chip" data-orden="precio">Menor precio</button>
+  <button class="filtro-chip" data-orden="ahorro">Mayor ahorro</button>
+</div>
+
+<main id="app">
+
+  <section class="vista activa" id="vista-inicio">
+    <div class="seccion-cab">
+      <h2><span data-icono="trend"></span>Ahorro</h2>
+      <span class="cab-dato" id="dato-ahorro"></span>
+    </div>
+    <div class="carrusel" id="carrusel-ahorro"></div>
+
+    <div class="seccion-cab">
+      <h2 id="titulo-ofertas">Ofertas</h2>
+      <span class="cab-dato" id="conteo-ofertas"></span>
+    </div>
+    <div class="grid" id="grid-productos"></div>
+    <div class="vacio" id="vacio-busqueda" hidden>
+      <div class="vacio-icono" data-icono="search"></div>
+      <button class="btn btn-fantasma btn-sm" id="btn-reset-filtros">Limpiar filtros</button>
+    </div>
+  </section>
+
+  <section class="vista" id="vista-favoritos">
+    <div class="seccion-cab"><h2><span data-icono="heart"></span>Favoritos</h2><span class="cab-dato" id="conteo-favoritos"></span></div>
+    <div id="lista-favoritos" class="lista"></div>
+  </section>
+
+  <section class="vista" id="vista-alertas">
+    <div class="seccion-cab"><h2><span data-icono="bell"></span>Alertas</h2><span class="cab-dato" id="conteo-alertas"></span></div>
+    <div id="lista-alertas" class="lista"></div>
+  </section>
+
+  <section class="vista" id="vista-perfil">
+    <div class="seccion-cab"><h2><span data-icono="user"></span>Cuenta</h2></div>
+    <div id="perfil-contenido"></div>
+  </section>
+
+</main>
+
+<nav class="tabbar" id="tabbar" aria-label="Navegación principal">
+  <span class="riel-indicador" id="riel-indicador"></span>
+  <button class="tab activa" data-vista="inicio" aria-label="Buscar">
+    <span class="tab-ico" data-icono="search"></span><span class="tab-txt">Buscar</span>
+  </button>
+  <button class="tab" data-vista="favoritos" aria-label="Favoritos">
+    <span class="tab-ico" data-icono="heart"></span><span class="tab-txt">Guardados</span>
+    <em class="badge" id="badge-fav-real" hidden>0</em>
+  </button>
+  <button class="tab" data-vista="alertas" aria-label="Alertas">
+    <span class="tab-ico" data-icono="bell"></span><span class="tab-txt">Alertas</span>
+    <em class="badge" id="badge-alertas" hidden>0</em>
+  </button>
+  <button class="tab" data-vista="perfil" aria-label="Cuenta">
+    <span class="tab-ico" data-icono="user"></span><span class="tab-txt">Cuenta</span>
+  </button>
+</nav>
+
+
+
+<div class="panel-filtros" id="panel-filtros" aria-hidden="true">
+  <div class="panel-fondo" id="panel-fondo"></div>
+  <div class="panel-caja" id="panel-caja">
+    <div class="panel-cab">
+      <h3>Filtros</h3>
+      <button class="icono-mini" id="panel-cerrar" data-icono="x" aria-label="Cerrar"></button>
+    </div>
+    <div class="panel-cuerpo">
+      <p class="panel-titulo">Ordenar</p>
+      <div class="panel-chips" id="chips-orden">
+        <button class="pchip" data-orden="relevancia">Relevancia</button>
+        <button class="pchip" data-orden="precio">Menor precio</button>
+        <button class="pchip" data-orden="ahorro">Mayor ahorro</button>
+      </div>
+
+      <p class="panel-titulo">Precio</p>
+      <div class="panel-chips" id="chips-precio">
+        <button class="pchip" data-precio="todos">Todos</button>
+        <button class="pchip" data-precio="bajo">Menos de $1,000</button>
+        <button class="pchip" data-precio="medio">$1,000 – $5,000</button>
+        <button class="pchip" data-precio="alto">Más de $5,000</button>
+      </div>
+
+      <p class="panel-titulo">Tiendas</p>
+      <div class="panel-chips" id="chips-tiendas"></div>
+    </div>
+    <div class="panel-pie">
+      <button class="btn btn-fantasma" id="filtros-limpiar">Limpiar</button>
+      <button class="btn btn-amarillo" id="filtros-listo" style="flex:1">Listo</button>
+    </div>
+  </div>
+</div>
+
+<div class="auth" id="auth" aria-hidden="true">
+  <div class="auth-bg" id="auth-bg"></div>
+  <div class="auth-card" id="auth-card">
+    <aside class="auth-art">
+      <img class="auth-art-img" id="auth-art-img"
+           src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80" alt="" />
+      <div class="auth-art-quote">
+        <span class="auth-art-rule"></span>
+        <h3>El precio justo<br />aparece una vez</h3>
+        <p class="auth-art-sub">Guarda lo que quieres y te avisamos en el segundo exacto en que baja.</p>
+      </div>
+      <span class="auth-art-credit">Cazaofertas · v1.0</span>
+    </aside>
+
+    <div class="auth-pane">
+      <div class="auth-top">
+        <span class="auth-logo">caza<span>ofertas</span></span>
+        <button class="auth-close" id="auth-cerrar" type="button" aria-label="Cerrar" data-icono="x"></button>
+      </div>
+
+      <div class="auth-scroll">
+        <h2 class="auth-greeting" id="auth-titulo">Hola</h2>
+        <p class="auth-sub" id="auth-sub">Entra para guardar ofertas y recibir avisos.</p>
+
+        <div class="auth-tabs" id="auth-tabs">
+          <span class="auth-pill" id="auth-pill"></span>
+          <button class="on" type="button" data-tab="entrar">Entrar</button>
+          <button type="button" data-tab="crear">Crear cuenta</button>
+        </div>
+
+        <form class="auth-form" id="auth-entrar" novalidate>
+          <label class="campo-auth">
+            <span>Correo</span>
+            <input id="auth-correo" type="email" inputmode="email" autocomplete="username" placeholder="correo@ejemplo.com" />
+          </label>
+          <label class="campo-auth">
+            <span>Contraseña</span>
+            <span class="pass-wrap">
+              <input id="auth-pass" type="password" autocomplete="current-password" placeholder="••••••••" />
+              <button type="button" class="pass-eye" id="auth-eye">Ver</button>
+            </span>
+          </label>
+          <button class="btn btn-amarillo auth-submit" type="submit">Entrar</button>
+          <button type="button" class="auth-link" id="auth-olvide">¿Olvidaste tu contraseña?</button>
+        </form>
+
+        <form class="auth-form" id="auth-crear" hidden novalidate>
+          <label class="campo-auth">
+            <span>Nombre</span>
+            <input id="auth-nombre" autocomplete="name" placeholder="Tu nombre" />
+          </label>
+          <label class="campo-auth">
+            <span>Correo</span>
+            <input id="auth-correo-nuevo" type="email" inputmode="email" autocomplete="email" placeholder="correo@ejemplo.com" />
+          </label>
+          <label class="campo-auth">
+            <span>Contraseña</span>
+            <span class="pass-wrap">
+              <input id="auth-pass-nueva" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" />
+              <button type="button" class="pass-eye" id="auth-eye-nueva">Ver</button>
+            </span>
+          </label>
+          <button class="btn btn-amarillo auth-submit" type="submit">Crear cuenta</button>
+        </form>
+
+        <p class="auth-err" id="auth-err" hidden></p>
+
+        <button type="button" class="auth-skip" id="auth-saltar">Seguir sin cuenta</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-fondo" id="sheet-fondo"></div>
+  <div class="sheet-panel" id="sheet-panel">
+    <div class="sheet-asa"></div>
+    <div id="sheet-contenido"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="js/iconos.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
